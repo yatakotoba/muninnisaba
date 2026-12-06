@@ -1,10 +1,10 @@
-<!-- Muninnisaba v0.1.6｜簡體中文轉台灣正體與慣用語校對工具 -->
+<!-- Muninnisaba v1.0.0｜簡體中文轉正體中文與慣用語校對工具 -->
 <!DOCTYPE html>
 <html lang="zh-Hant-TW" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muninnisaba v0.1.6 · 簡體中文轉台灣正體與慣用語校對工具</title>
+  <title>Muninnisaba v1.0.0 · 簡體中文轉正體中文與慣用語校對工具</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- OpenCC-JS v1.0.5 (cn -> twp 台灣正體與慣用語轉換) -->
@@ -139,9 +139,9 @@
 
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-semibold tracking-tight text-ink-text">Muninnisaba</h1>
-          <span class="hidden md:inline text-xs text-ink-secondary">簡體中文轉台灣正體與慣用語校對工具</span>
+          <span class="hidden md:inline text-xs text-ink-secondary">簡體中文轉正體中文與慣用語校對工具</span>
           <span id="headerVersionBadge" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-ink-surface text-amber-400 border border-ink-border">
-            v0.1.6
+            v1.0.0
           </span>
         </div>
       </div>
@@ -184,7 +184,7 @@
           <textarea
             id="sourceInput"
             rows="12"
-            placeholder="請在此貼上或輸入簡體中文，系統將自動轉換為台灣正體與在地慣用語..."
+            placeholder="請在此貼上或輸入簡體中文，系統將自動轉換為正體中文與在地慣用語"
             class="w-full flex-1 min-h-[240px] lg:min-h-[330px] bg-ink-surface text-ink-text placeholder-ink-muted rounded-xl p-3.5 sm:p-4 border border-ink-border focus:border-ink-accentHover/70 focus:ring-1 focus:ring-ink-accent/40 focus:outline-none resize-y text-base leading-relaxed transition"
           ></textarea>
         </div>
@@ -204,11 +204,11 @@
         </div>
       </section>
 
-      <!-- 右側卡片：台灣正體結果與雙層校對標記 -->
+      <!-- 右側卡片：正體中文結果與雙層校對標記 -->
       <section class="bg-ink-card border border-ink-border rounded-2xl flex flex-col overflow-hidden shadow-lg shadow-black/25">
         <div class="px-4 py-3 border-b border-ink-border flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <h2 class="text-xs sm:text-sm font-medium text-ink-text tracking-wide">台灣正體結果</h2>
+            <h2 class="text-xs sm:text-sm font-medium text-ink-text tracking-wide">正體中文</h2>
             <span id="diffStatsBadge" class="hidden px-2 py-0.5 rounded-md text-[11px] font-medium bg-ink-surface text-ink-secondary border border-ink-border">
               慣用詞 0 · 字形 0
             </span>
@@ -249,7 +249,7 @@
           <div
             id="outputContainer"
             class="w-full flex-1 min-h-[220px] lg:min-h-[295px] bg-ink-surface text-ink-text rounded-xl p-3.5 sm:p-4 border border-ink-border text-base leading-relaxed whitespace-pre-wrap break-words overflow-y-auto"
-          ><span class="text-ink-muted select-none">轉換後的台灣正體內容將顯示於此處...</span></div>
+          ><span class="text-ink-muted select-none">轉換後的正體中文內容將顯示於此處</span></div>
         </div>
 
         <div class="px-4 py-2.5 border-t border-ink-border bg-ink-surface/60 flex items-center justify-between text-xs text-ink-secondary">
@@ -289,7 +289,7 @@
   <footer class="border-t border-ink-border bg-ink-card/40 py-4">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
       <p id="footerInfoText" class="text-xs text-ink-secondary">
-        Muninnisaba v0.1.6  © 2026
+        Muninnisaba v1.0.0  © 2026
       </p>
       <p class="text-[11px] text-ink-muted">
         所有文字轉換皆於您的瀏覽器端完成，不經任何外部伺服器
@@ -302,16 +302,16 @@
 
   <script>
     /**
-     * Muninnisaba (v0.1.6) — 純離線簡轉台繁與單次掃描語境校對引擎
+     * Muninnisaba (v1.0.0) — 純離線簡轉台繁與單次掃描語境校對引擎
      * 修復重點：採用前置保護標記與單次掃描正則詞彙表 (Single-Pass Longest-Match)，
      * 徹底杜絕 OpenCC (s2twp) 與後處理規則重疊觸發導致的「算法 -> 演演算法」雙重替換問題。
      */
-    const APP_VERSION = 'v0.1.6';
+    const APP_VERSION = 'v1.0.0';
 
     // 方案 A：工作流與知識協作風（原創無版權語境測試短文）
     const SAMPLE_TEXT = `当人类把繁琐的微观管理交棒给 AI，双方正逐步建立起以微决策为核心的协作默契。优秀的智能工具不仅理解水平很高，连梳理跨领域知识库的水平与沟通说服力都在持续进化。为了确保每次微决策的判断质量，研发团队不断优化后台服务器的内存调度、数据库索引与高清视频解析算法。日常办公时，大家只需在手机移动端打开软件菜单，就能同步查阅最新项目信息，或顺手回复伙伴发来的一条简短信息，完全无需担心硬件兼容与硬盘读取速度；然而在辅助校准光学激光设备与精密工程图纸时，系统仍须保证基准线维持绝对的水平位置，并严格遵循质量守恒等基础物理定律。`;
 
-    const STORAGE_KEY_PREFS = 'muninnisaba_s2tw_prefs_v016';
+    const STORAGE_KEY_PREFS = 'muninnisaba_s2tw_prefs_v100';
 
     // 離線備援字形字典（當無網路連線或 CDN 遭阻擋時自動無縫接手）
     const OFFLINE_FALLBACK_CHAR_MAP = {
@@ -551,7 +551,7 @@
     }
 
     function syncVersionLabels() {
-      document.title = `Muninnisaba ${APP_VERSION} · 簡體中文轉台灣正體與慣用語校對工具`;
+      document.title = `Muninnisaba ${APP_VERSION} · 簡體中文轉正體中文與慣用語校對工具`;
       if (dom.headerVersionBadge) dom.headerVersionBadge.textContent = APP_VERSION;
       if (dom.footerInfoText) {
         dom.footerInfoText.textContent = `Muninnisaba ${APP_VERSION}  © 2026`;
@@ -827,7 +827,7 @@
         state.latestPlainResult = '';
         dom.targetCharCount.textContent = '0 字';
         dom.diffStatsBadge.classList.add('hidden');
-        dom.outputContainer.innerHTML = `<span class="text-ink-muted select-none">轉換後的台灣正體內容將顯示於此處...</span>`;
+        dom.outputContainer.innerHTML = `<span class="text-ink-muted select-none">轉換後的正體中文內容將顯示於此處</span>`;
         return;
       }
 
@@ -911,7 +911,7 @@
         }, 1600);
 
         if (!silent) {
-          showToast('已複製台灣正體純文字到剪貼簿', 'success');
+          showToast('已複製正體中文純文字到剪貼簿', 'success');
         }
       } else if (!silent) {
         showToast('無法自動存取剪貼簿，請關閉差異標記後手動選取複製', 'error');
