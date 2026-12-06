@@ -1,0 +1,134 @@
+<!-- Muninnisaba v0.1.6｜簡體中文轉台灣正體與慣用語校對工具 -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muninnisaba v0.1.6 · 簡體中文轉台灣正體與慣用語校對工具</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- OpenCC-JS v1.0.5 (cn -> twp 台灣正體與慣用語轉換) -->
+  <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              bg: '#1c1917',          // Warm charcoal base (stone-900)
+              card: '#292524',        // Warm charcoal card (stone-800)
+              surface: '#211e1c',     // Recessed editor surface
+              border: '#3a3430',      // Subtle warm stone border
+              text: '#f5f2eb',        // Warm ivory primary ink
+              secondary: '#a8a29e',   // Warm stone-400 secondary text
+              muted: '#78716c',       // Warm stone-500 muted text
+              accent: '#d97706',      // Antique amber-600
+              accentHover: '#f59e0b', // Antique amber-500
+              sage: '#65a30d',        // Muted sage
+              sageLight: '#84cc16'    // Muted sage highlight
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 溫潤書卷墨韻捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1c1917;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #44403c;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #57534e;
+    }
+
+    /* 第二層標記 (Tier 2 - 純字形繁簡轉換)：暖石虛線底線 */
+    .diff-tier-char {
+      color: #f5f2eb;
+      border-bottom: 1.5px dotted rgba(168, 162, 158, 0.65);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .diff-tier-char:hover {
+      background-color: rgba(168, 162, 158, 0.18);
+      border-bottom-color: #f5f2eb;
+    }
+
+    /* 第一層標記 (Tier 1 - 慣用詞與語境轉換)：低飽和鼠尾草綠柔光底襯 */
+    .diff-tier-idiom {
+      background-color: rgba(63, 98, 18, 0.32);
+      color: #d9f99d;
+      border-bottom: 1.5px solid rgba(132, 204, 22, 0.65);
+      border-radius: 0.25rem;
+      padding: 0 0.25rem;
+      margin: 0 1px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .diff-tier-idiom:hover {
+      background-color: rgba(77, 124, 15, 0.45);
+      border-bottom-color: #bef264;
+    }
+
+    /* 手機與窄螢幕 RWD 觸控與對照區高度微調 */
+    @media (max-width: 768px) {
+      #sourceInput {
+        min-height: 200px;
+        max-height: 36vh;
+        -webkit-overflow-scrolling: touch;
+      }
+      #outputContainer {
+        min-height: 200px;
+        max-height: 40vh;
+        -webkit-overflow-scrolling: touch;
+      }
+      #btnPasteConvert,
+      #btnLoadSample,
+      #btnClear,
+      #btnCopyResult {
+        min-height: 36px;
+        touch-action: manipulation;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #sourceInput,
+      #outputContainer {
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ink-bg text-ink-text font-sans min-h-screen flex flex-col selection:bg-amber-600/30 selection:text-amber-100">
+
+  <!-- 頂部極簡導覽列 -->
+  <header class="border-b border-ink-border bg-ink-card/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Muninnisaba 複合極簡幾何 SVG 圖標：展翼記憶之鴉 (Muninn) 盤旋於圓角泥板書卡與蘆葦楔形刻痕 (Nisaba) 上方 -->
+        <svg id="muninnisabaBrandLogo" class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Muninnisaba Logo">
+          <!-- 上方展翼記憶之鴉剪影（Muninn：古銅琥珀與鼠尾草綠線條） -->
+          <path d="M5.5 11.2C9.2 7.2 13.8 7.0 17.5 10.1C18.3 8.9 19.6 8.4 21.0 8.9L23.2 9.7L21.2 10.8C23.9 8.4 27.3 8.2 30.2 11.0C27.0 10.2 24.0 11.0 21.6 13.2C20.0 14.5 17.5 14.5 15.9 13.2C13.5 11.1 9.4 10.3 5.5 11.2Z" fill="#d97706"/>
+          <path d="M16.8 13.4L14.5 16.0L18.1 14.7L21.5 16.0L19.3 13.4" fill="#f59e0b" fill-opacity="0.85"/>
+          <!-- 下方圓角泥板書卡外框（Nisaba） -->
+          <rect x="6" y="15.5" width="24" height="17" rx="4.5" fill="#211e1c" stroke="#65a30d" stroke-width="1.5"/>
+          <!-- 泥板內蘆葦筆楔形刻痕與書寫橫線 -->
+          <polygon points="10.5,19.8 15.2,21.2 12.1,22.7" fill="#f59e0b"/>
+          <line x1="12.1
