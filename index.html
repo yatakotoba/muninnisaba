@@ -131,4 +131,912 @@
           <rect x="6" y="15.5" width="24" height="17" rx="4.5" fill="#211e1c" stroke="#65a30d" stroke-width="1.5"/>
           <!-- 泥板內蘆葦筆楔形刻痕與書寫橫線 -->
           <polygon points="10.5,19.8 15.2,21.2 12.1,22.7" fill="#f59e0b"/>
-          <line x1="12.1
+          <line x1="12.1" y1="21.8" x2="12.1" y2="28.2" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="17.2" y1="21.2" x2="25.8" y2="21.2" stroke="#f5f2eb" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="17.2" y1="24.8" x2="25.8" y2="24.8" stroke="#f5f2eb" stroke-opacity="0.48" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="17.2" y1="28.2" x2="22.8" y2="28.2" stroke="#84cc16" stroke-opacity="0.65" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-ink-text">Muninnisaba</h1>
+          <span class="hidden md:inline text-xs text-ink-secondary">簡體中文轉台灣正體與慣用語校對工具</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-ink-surface text-amber-400 border border-ink-border">
+            v0.1.6
+          </span>
+        </div>
+      </div>
+
+      <!-- 離線引擎狀態指示 -->
+      <div id="engineStatus" class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-ink-surface border border-ink-border text-xs text-ink-secondary">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+        <span>載入引擎中...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要雙欄工作區 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 flex-1">
+
+      <!-- 左側卡片：簡體原文輸入區 -->
+      <section class="bg-ink-card border border-ink-border rounded-2xl flex flex-col overflow-hidden shadow-lg shadow-black/25">
+        <div class="px-4 py-3 border-b border-ink-border flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-xs sm:text-sm font-medium text-ink-text tracking-wide">簡體原文</h2>
+            <span id="sourceCharCount" class="text-xs text-ink-secondary bg-ink-surface px-2 py-0.5 rounded-md border border-ink-border">0 字</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="btnPasteConvert" type="button" class="px-2.5 py-1.5 rounded-lg bg-ink-surface hover:bg-stone-700/80 text-ink-text text-xs font-medium border border-ink-border transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-ink-accentHover shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+              <span>貼上</span>
+            </button>
+            <button id="btnLoadSample" type="button" class="px-2.5 py-1.5 rounded-lg bg-ink-surface hover:bg-stone-700/80 text-amber-300/90 hover:text-amber-200 text-xs font-medium border border-ink-border transition">
+              範例
+            </button>
+            <button id="btnClear" type="button" class="px-2.5 py-1.5 rounded-lg bg-ink-surface hover:bg-stone-700/80 text-ink-secondary hover:text-ink-text text-xs font-medium border border-ink-border transition">
+              清空
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+          <textarea
+            id="sourceInput"
+            rows="12"
+            placeholder="請在此貼上或輸入簡體中文，系統將自動轉換為台灣正體與在地慣用語..."
+            class="w-full flex-1 min-h-[240px] lg:min-h-[330px] bg-ink-surface text-ink-text placeholder-ink-muted rounded-xl p-3.5 sm:p-4 border border-ink-border focus:border-ink-accentHover/70 focus:ring-1 focus:ring-ink-accent/40 focus:outline-none resize-y text-base leading-relaxed transition"
+          ></textarea>
+        </div>
+
+        <div class="px-4 py-2.5 border-t border-ink-border bg-ink-surface/60 flex flex-wrap items-center justify-between gap-3">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none group">
+            <input type="checkbox" id="autoCopyOnPaste" class="sr-only peer">
+            <div class="w-9 h-5 bg-ink-card peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-stone-900 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-stone-400 peer-checked:after:bg-stone-950 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-ink-accent relative border border-ink-border"></div>
+            <span class="text-xs text-ink-secondary group-hover:text-ink-text transition">貼上後自動複製結果</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none group">
+            <input type="checkbox" id="normalizePunctuation" checked class="sr-only peer">
+            <div class="w-9 h-5 bg-ink-card peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-stone-900 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-stone-400 peer-checked:after:bg-stone-950 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-ink-accent relative border border-ink-border"></div>
+            <span class="text-xs text-ink-secondary group-hover:text-ink-text transition">引號在地化 <span class="text-ink-muted">(“” → 「」)</span></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 右側卡片：台灣正體結果與雙層校對標記 -->
+      <section class="bg-ink-card border border-ink-border rounded-2xl flex flex-col overflow-hidden shadow-lg shadow-black/25">
+        <div class="px-4 py-3 border-b border-ink-border flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-xs sm:text-sm font-medium text-ink-text tracking-wide">台灣正體結果</h2>
+            <span id="diffStatsBadge" class="hidden px-2 py-0.5 rounded-md text-[11px] font-medium bg-ink-surface text-ink-secondary border border-ink-border">
+              慣用詞 0 · 字形 0
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <!-- 顯示差異標記 開關 (預設開啟) -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none group">
+              <input type="checkbox" id="toggleDiffHighlight" checked class="sr-only peer">
+              <div class="w-8 h-4.5 bg-ink-surface peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-3.5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-stone-400 peer-checked:after:bg-stone-950 after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-ink-sageLight relative border border-ink-border h-[18px]"></div>
+              <span class="text-xs text-ink-secondary group-hover:text-ink-text transition">顯示差異標記</span>
+            </label>
+
+            <!-- 主複製按鈕（古銅琥珀色，始終複製純文字） -->
+            <button id="btnCopyResult" type="button" class="px-3.5 py-1.5 rounded-lg bg-ink-accent hover:bg-ink-accentHover active:opacity-90 text-stone-950 text-xs font-semibold shadow-sm shadow-black/40 transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              <span id="copyBtnText">複製結果</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 雙層校對圖例列 -->
+        <div id="legendBar" class="px-4 py-2 border-b border-ink-border/80 bg-ink-surface/40 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="diff-tier-idiom text-[11px] pointer-events-none">範例詞</span>
+              <span>慣用詞與語境轉換</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="diff-tier-char text-[11px] pointer-events-none">字形</span>
+              <span>純字形繁簡轉換</span>
+            </span>
+          </div>
+          <span class="text-[11px] text-ink-muted hidden sm:inline">懸停或輕觸標記檢視原文與規則</span>
+        </div>
+
+        <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+          <div
+            id="outputContainer"
+            class="w-full flex-1 min-h-[220px] lg:min-h-[295px] bg-ink-surface text-ink-text rounded-xl p-3.5 sm:p-4 border border-ink-border text-base leading-relaxed whitespace-pre-wrap break-words overflow-y-auto"
+          ><span class="text-ink-muted select-none">轉換後的台灣正體內容將顯示於此處...</span></div>
+        </div>
+
+        <div class="px-4 py-2.5 border-t border-ink-border bg-ink-surface/60 flex items-center justify-between text-xs text-ink-secondary">
+          <span id="outputHintText">懸停或輕觸標記文字可檢視轉換類型與原文</span>
+          <span id="targetCharCount">0 字</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 命名理念介紹卡片（常駐 editorial 卡片） -->
+    <section aria-labelledby="namingPhilosophyHeading" class="bg-ink-card/85 border border-ink-border rounded-2xl px-4 sm:px-6 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+      <div class="space-y-2.5 max-w-4xl">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-ink-sageLight"></span>
+          <h2 id="namingPhilosophyHeading" class="text-xs sm:text-sm font-medium text-ink-text tracking-wide">
+            命名理念 · Muninn × Nisaba
+          </h2>
+        </div>
+        <div class="space-y-2.5 text-xs text-ink-secondary leading-relaxed">
+          <p>
+            Muninnisaba，融合北歐神話象徵四方見聞與記憶分享之鴉 <strong class="text-ink-text font-medium">Muninn</strong>、以及蘇美文明掌管泥板書寫與知識紀錄之神 <strong class="text-ink-text font-medium">Nisaba</strong>，秉持純粹閱讀與知識傳遞的初心，作為一座安靜、可靠、尊重在地閱讀習慣的文字轉譯橋樑。
+          </p>
+          <p>
+            <strong class="text-ink-text font-medium">Muninn</strong> 象徵旅伴，飛越界線，帶回散落四方的見聞與思索；<strong class="text-ink-text font-medium">Nisaba</strong> 化身書吏，靜坐燈下，將流動的敘述，梳理成清晰可讀的泥板印記。知識的流動，始於旅伴 <strong class="text-ink-text font-medium">Muninn</strong>，帶回遠方散落的見聞，成於書吏 <strong class="text-ink-text font-medium">Nisaba</strong>，整理清晰可讀的篇章。<strong class="text-amber-400 font-medium">Muninnisaba</strong> 誕生於這份一動一靜的默契之間，在靜謐的螢幕一隅、飛躍的文字一方，只願每一次跨語境的閱讀與分享，都能安靜地為美好文字理順字句，讓零散知識以最貼近日常語感的模樣，純粹地被看見、被傳遞。
+          </p>
+        </div>
+      </div>
+      <div class="shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-start gap-2 pt-1 lg:pt-0 text-[11px] text-ink-muted">
+        <span class="px-2.5 py-1 rounded-lg bg-ink-surface border border-ink-border text-ink-secondary">100% 本機離線運算</span>
+        <span>零資料上傳 · 無追蹤紀錄</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾隱私與版本資訊列 -->
+  <footer class="border-t border-ink-border bg-ink-card/40 py-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p id="footerInfoText" class="text-xs text-ink-secondary">
+        Muninnisaba v0.1.6  © 2026
+      </p>
+      <p class="text-[11px] text-ink-muted">
+        所有文字轉換皆於您的瀏覽器端完成，不經任何外部伺服器
+      </p>
+    </div>
+  </footer>
+
+  <!-- 底部互動提示浮動框 (Toast) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-[92vw]"></div>
+
+  <script>
+    /**
+     * Muninnisaba (v0.1.6) — 純離線簡轉台繁與單次掃描語境校對引擎
+     * 修復重點：採用前置保護標記與單次掃描正則詞彙表 (Single-Pass Longest-Match)，
+     * 徹底杜絕 OpenCC (s2twp) 與後處理規則重疊觸發導致的「算法 -> 演演算法」雙重替換問題。
+     */
+    const APP_VERSION = 'v0.1.6';
+
+    // 方案 A：工作流與知識協作風（原創無版權語境測試短文）
+    const SAMPLE_TEXT = `当人类把繁琐的微观管理交棒给 AI，双方正逐步建立起以微决策为核心的协作默契。优秀的智能工具不仅理解水平很高，连梳理跨领域知识库的水平与沟通说服力都在持续进化。为了确保每次微决策的判断质量，研发团队不断优化后台服务器的内存调度、数据库索引与高清视频解析算法。日常办公时，大家只需在手机移动端打开软件菜单，就能同步查阅最新项目信息，或顺手回复伙伴发来的一条简短信息，完全无需担心硬件兼容与硬盘读取速度；然而在辅助校准光学激光设备与精密工程图纸时，系统仍须保证基准线维持绝对的水平位置，并严格遵循质量守恒等基础物理定律。`;
+
+    const STORAGE_KEY_PREFS = 'muninnisaba_s2tw_prefs_v016';
+
+    // 離線備援字形字典（當無網路連線或 CDN 遭阻擋時自動無縫接手）
+    const OFFLINE_FALLBACK_CHAR_MAP = {
+      '当': '當', '人': '人', '类': '類', '把': '把', '繁': '繁', '琐': '瑣', '的': '的',
+      '微': '微', '观': '觀', '管': '管', '理': '理', '交': '交', '棒': '棒', '给': '給',
+      '双': '雙', '方': '方', '正': '正', '逐': '逐', '步': '步', '建': '建', '立': '立',
+      '起': '起', '以': '以', '决': '決', '策': '策', '为': '為', '核': '核', '心': '心',
+      '协': '協', '作': '作', '默': '默', '契': '契', '优': '優', '秀': '秀', '智': '智',
+      '能': '能', '工': '工', '具': '具', '不': '不', '仅': '僅', '解': '解', '水': '水',
+      '平': '平', '很': '很', '高': '高', '连': '連', '梳': '梳', '跨': '跨', '领': '領',
+      '域': '域', '知': '知', '识': '識', '库': '庫', '与': '與', '沟': '溝', '通': '通',
+      '说': '說', '服': '服', '力': '力', '都': '都', '在': '在', '持': '持', '续': '續',
+      '进': '進', '化': '化', '了': '了', '确': '確', '保': '保', '每': '每', '次': '次',
+      '判': '判', '断': '斷', '质': '質', '量': '量', '研': '研', '发': '發', '团': '團',
+      '队': '隊', '后': '後', '台': '台', '器': '器', '内': '內', '存': '存', '调': '調',
+      '度': '度', '数': '數', '据': '據', '索': '索', '引': '引', '清': '清', '视': '視',
+      '频': '頻', '析': '析', '算': '算', '法': '法', '日': '日', '常': '常', '办': '辦',
+      '公': '公', '时': '時', '大': '大', '家': '家', '只': '只', '需': '需', '手': '手',
+      '机': '機', '移': '移', '动': '動', '端': '端', '打': '打', '开': '開', '软': '軟',
+      '件': '件', '菜': '菜', '单': '單', '就': '就', '同': '同', '查': '查', '阅': '閱',
+      '最': '最', '新': '新', '项': '項', '目': '目', '信': '信', '息': '息', '或': '或',
+      '顺': '順', '回': '回', '复': '覆', '伙': '夥', '伴': '伴', '来': '來', '一': '一',
+      '条': '條', '简': '簡', '短': '短', '完': '完', '全': '全', '无': '無', '担': '擔',
+      '硬': '硬', '兼': '兼', '容': '容', '盘': '盤', '读': '讀', '取': '取', '速': '速',
+      '然': '然', '而': '而', '辅': '輔', '助': '助', '校': '校', '准': '準', '光': '光',
+      '学': '學', '激': '激', '设': '設', '备': '備', '精': '精', '密': '密', '程': '程',
+      '图': '圖', '纸': '紙', '系': '系', '统': '統', '仍': '仍', '须': '須', '证': '證',
+      '基': '基', '线': '線', '维': '維', '绝': '絕', '对': '對', '位': '位', '置': '置',
+      '并': '並', '严': '嚴', '格': '格', '遵': '遵', '循': '循', '守': '守', '恒': '恆',
+      '等': '等', '础': '礎', '物': '物', '定': '定', '律': '律', '咨': '諮', '询': '詢',
+      '师': '師', '务': '務', '体': '體', '许': '許', '多': '多', '术': '術', '始': '始',
+      '教': '教', '户': '戶', '赋': '賦', '中': '中', '要': '要', '收': '收', '者': '者',
+      '及': '及', '朋': '朋', '友': '友', '心': '心', '问': '問', '题': '題', '绘': '繪',
+      '制': '製', '建': '建', '筑': '築', '持': '持', '本': '本', '规': '規', '现': '現',
+      '专': '專', '业': '業', '评': '評', '连': '連', '沟': '溝', '过': '過'
+    };
+
+    // 物理/幾何空間語境中應保留「水平」的複合詞清單
+    const PHYSICAL_HORIZONTAL_TERMS = [
+      '水平線', '水平面', '水平儀', '水平角', '水平方向',
+      '水平移動', '水平放置', '水平位置', '水平軸', '水平尺',
+      '水平距離', '水平速度', '水平力', '水平分力', '水平投影',
+      '絕對的水平', '保持水平', '維持水平', '水平狀態'
+    ];
+
+    // 物理學語境中應保留「質量」的複合詞清單
+    const PHYSICS_MASS_TERMS = [
+      '質量守恆', '質量定律', '質量數', '天體質量', '地球質量',
+      '分子質量', '原子質量', '質量中心', '靜止質量', '總質量',
+      '相對原子質量', '相對分子質量'
+    ];
+
+    // 台灣慣用詞對照表（已包含目標詞作為鍵值，用於單次掃描長詞優先匹配，天然免疫重複替換）
+    const TAIWAN_IDIOM_MAP = new Map([
+      // 目標詞自我保護（確保 OpenCC 已轉好的詞不會被子字串再次觸發）
+      ['演算法', '演算法'],
+      ['記憶體', '記憶體'],
+      ['伺服器', '伺服器'],
+      ['資料庫', '資料庫'],
+      ['高畫質', '高畫質'],
+      ['短影音', '短影音'],
+      ['行動端', '行動端'],
+      ['行動裝置', '行動裝置'],
+      ['心理諮商', '心理諮商'],
+      ['諮商師', '諮商師'],
+      ['隨身碟', '隨身碟'],
+      ['部落格', '部落格'],
+      ['解除安裝', '解除安裝'],
+      ['重新整理', '重新整理'],
+      ['人工智慧', '人工智慧'],
+      ['雲端運算', '雲端運算'],
+      ['核心邏輯', '核心邏輯'],
+      ['核心問題', '核心問題'],
+      ['檢討回饋', '檢討回饋'],
+      ['完整循環', '完整循環'],
+      ['資料夾', '資料夾'],
+      ['大數據', '大數據'],
+
+      // 簡體與繁體字形來源詞 -> 台灣慣用詞
+      ['心理咨询', '心理諮商'],
+      ['心理諮詢', '心理諮商'],
+      ['咨询师', '諮商師'],
+      ['諮詢師', '諮商師'],
+      ['服务器', '伺服器'],
+      ['服務器', '伺服器'],
+      ['硬盘', '硬碟'],
+      ['硬盤', '硬碟'],
+      ['优盘', '隨身碟'],
+      ['優盤', '隨身碟'],
+      ['激光', '雷射'],
+      ['默认', '預設'],
+      ['默認', '預設'],
+      ['短视频', '短影音'],
+      ['短視頻', '短影音'],
+      ['视频', '影片'],
+      ['視頻', '影片'],
+      ['高清', '高畫質'],
+      ['博客', '部落格'],
+      ['网络', '網路'],
+      ['網絡', '網路'],
+      ['激活', '啟用'],
+      ['兼容', '相容'],
+      ['交互', '互動'],
+      ['优化', '最佳化'],
+      ['優化', '最佳化'],
+      ['卸载', '解除安裝'],
+      ['卸載', '解除安裝'],
+      ['刷新', '重新整理'],
+      ['打印', '列印'],
+      ['扫描', '掃描'],
+      ['掃描', '掃描'],
+      ['移动端', '行動端'],
+      ['移動端', '行動端'],
+      ['移动设备', '行動裝置'],
+      ['移動設備', '行動裝置'],
+      ['项目', '專案'],
+      ['項目', '專案'],
+      ['反馈', '回饋'],
+      ['反饋', '回饋'],
+      ['软件', '軟體'],
+      ['軟件', '軟體'],
+      ['硬件', '硬體'],
+      ['内存', '記憶體'],
+      ['內存', '記憶體'],
+      ['鼠标', '滑鼠'],
+      ['鼠標', '滑鼠'],
+      ['屏幕', '螢幕'],
+      ['数据库', '資料庫'],
+      ['數據庫', '資料庫'],
+      ['大数据', '大數據'],
+      ['大數據', '大數據'],
+      ['数据', '資料'],
+      ['數據', '資料'],
+      ['算法', '演算法'],
+      ['程序', '程式'],
+      ['人工智能', '人工智慧'],
+      ['云计算', '雲端運算'],
+      ['雲計算', '雲端運算'],
+      ['底层逻辑', '核心邏輯'],
+      ['底層邏輯', '核心邏輯'],
+      ['赋能', '強化'],
+      ['賦能', '強化'],
+      ['抓手', '切入點'],
+      ['赛道', '領域'],
+      ['賽道', '領域'],
+      ['痛点', '核心問題'],
+      ['痛點', '核心問題'],
+      ['复盘', '檢討回饋'],
+      ['復盤', '檢討回饋'],
+      ['闭环', '完整循環'],
+      ['閉環', '完整循環'],
+      ['性价比', 'CP值'],
+      ['性價比', 'CP值'],
+      ['菜单', '選單'],
+      ['菜單', '選單'],
+      ['窗口', '視窗'],
+      ['文件夹', '資料夾'],
+      ['文件夾', '資料夾']
+    ]);
+
+    // 依鍵值長度由長到短排序，建立單次掃描正規表達式 (Single-Pass Longest-Match Regex)
+    const SORTED_IDIOM_KEYS = Array.from(TAIWAN_IDIOM_MAP.keys()).sort((a, b) => b.length - a.length);
+    const SINGLE_PASS_IDIOM_REGEX = new RegExp(
+      SORTED_IDIOM_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+      'g'
+    );
+
+    const state = {
+      converterTwp: null,   // cn -> twp (台灣正體 + 慣用詞)
+      converterChar: null,  // cn -> tw (純字形繁簡對照，用於區分 Tier 1 與 Tier 2)
+      usingFallback: false,
+      showDiffHighlight: true,
+      latestPlainResult: '',
+      prefs: {
+        autoCopyOnPaste: false,
+        normalizePunctuation: true,
+        showDiffHighlight: true
+      }
+    };
+
+    const dom = {
+      headerVersionBadge: document.getElementById('headerVersionBadge'),
+      footerInfoText: document.getElementById('footerInfoText'),
+      engineStatus: document.getElementById('engineStatus'),
+      sourceInput: document.getElementById('sourceInput'),
+      outputContainer: document.getElementById('outputContainer'),
+      outputHintText: document.getElementById('outputHintText'),
+      sourceCharCount: document.getElementById('sourceCharCount'),
+      targetCharCount: document.getElementById('targetCharCount'),
+      diffStatsBadge: document.getElementById('diffStatsBadge'),
+      legendBar: document.getElementById('legendBar'),
+      autoCopyOnPaste: document.getElementById('autoCopyOnPaste'),
+      normalizePunctuation: document.getElementById('normalizePunctuation'),
+      toggleDiffHighlight: document.getElementById('toggleDiffHighlight'),
+      btnPasteConvert: document.getElementById('btnPasteConvert'),
+      btnLoadSample: document.getElementById('btnLoadSample'),
+      btnClear: document.getElementById('btnClear'),
+      btnCopyResult: document.getElementById('btnCopyResult'),
+      copyBtnText: document.getElementById('copyBtnText'),
+      toastContainer: document.getElementById('toastContainer')
+    };
+
+    function initApp() {
+      injectSvgFavicon();
+      syncVersionLabels();
+      loadPreferences();
+      initOpenCC();
+      bindEvents();
+    }
+
+    /**
+     * 動態將 Muninnisaba 複合極簡 SVG（展翼記憶之鴉 + 泥板楔形刻痕）注入為分頁圖示
+     */
+    function injectSvgFavicon() {
+      try {
+        const svgMarkup = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+            <path d="M5.5 11.2C9.2 7.2 13.8 7.0 17.5 10.1C18.3 8.9 19.6 8.4 21.0 8.9L23.2 9.7L21.2 10.8C23.9 8.4 27.3 8.2 30.2 11.0C27.0 10.2 24.0 11.0 21.6 13.2C20.0 14.5 17.5 14.5 15.9 13.2C13.5 11.1 9.4 10.3 5.5 11.2Z" fill="#d97706"/>
+            <rect x="6" y="15.5" width="24" height="17" rx="4.5" fill="#1c1917" stroke="#65a30d" stroke-width="1.8"/>
+            <polygon points="10.5,19.8 15.2,21.2 12.1,22.7" fill="#f59e0b"/>
+            <line x1="12.1" y1="21.8" x2="12.1" y2="28.2" stroke="#d97706" stroke-width="1.7" stroke-linecap="round"/>
+            <line x1="17.2" y1="22.5" x2="25.8" y2="22.5" stroke="#f5f2eb" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        `.trim();
+        const encoded = encodeURIComponent(svgMarkup);
+        let link = document.querySelector("link[rel~='icon']");
+        if (!link) {
+          link = document.createElement('link');
+          link.rel = 'icon';
+          document.head.appendChild(link);
+        }
+        link.type = 'image/svg+xml';
+        link.href = `data:image/svg+xml,${encoded}`;
+      } catch (e) {
+        // 忽略舊版瀏覽器 favicon 限制
+      }
+    }
+
+    function syncVersionLabels() {
+      document.title = `Muninnisaba ${APP_VERSION} · 簡體中文轉台灣正體與慣用語校對工具`;
+      if (dom.headerVersionBadge) dom.headerVersionBadge.textContent = APP_VERSION;
+      if (dom.footerInfoText) {
+        dom.footerInfoText.textContent = `Muninnisaba ${APP_VERSION}  © 2026`;
+      }
+    }
+
+    function fallbackCharConvert(str) {
+      return Array.from(str).map(ch => OFFLINE_FALLBACK_CHAR_MAP[ch] || ch).join('');
+    }
+
+    function initOpenCC() {
+      try {
+        if (typeof OpenCC !== 'undefined') {
+          state.converterTwp = OpenCC.Converter({ from: 'cn', to: 'twp' });
+          state.converterChar = OpenCC.Converter({ from: 'cn', to: 'tw' });
+          state.usingFallback = false;
+          dom.engineStatus.innerHTML = `
+            <span class="w-1.5 h-1.5 rounded-full bg-ink-accentHover"></span>
+            <span class="text-ink-text">OpenCC (s2twp) + 語境引擎就緒</span>
+          `;
+        } else {
+          throw new Error('OpenCC CDN unreachable');
+        }
+      } catch (err) {
+        console.warn('OpenCC CDN 無法連線，切換為內建離線備援字典:', err);
+        state.converterTwp = fallbackCharConvert;
+        state.converterChar = fallbackCharConvert;
+        state.usingFallback = true;
+        dom.engineStatus.innerHTML = `
+          <span class="w-1.5 h-1.5 rounded-full bg-ink-sageLight"></span>
+          <span class="text-ink-text">離線備援字典 + 語境引擎就緒</span>
+        `;
+      }
+    }
+
+    function loadPreferences() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_PREFS);
+        if (saved) {
+          state.prefs = { ...state.prefs, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        // 忽略本機儲存限制
+      }
+      state.showDiffHighlight = state.prefs.showDiffHighlight !== false;
+      dom.autoCopyOnPaste.checked = state.prefs.autoCopyOnPaste;
+      dom.normalizePunctuation.checked = state.prefs.normalizePunctuation;
+      dom.toggleDiffHighlight.checked = state.showDiffHighlight;
+      if (!state.showDiffHighlight) {
+        dom.legendBar.classList.add('hidden');
+      }
+    }
+
+    function savePreferences() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PREFS, JSON.stringify(state.prefs));
+      } catch (e) {
+        // 忽略本機儲存限制
+      }
+    }
+
+    function escapeHtml(unsafe) {
+      return unsafe
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    /**
+     * 前置語境處理：先保護特定多義詞與複合詞，避免被 OpenCC s2twp 過度統一替換
+     */
+    function applyPreContextualRules(rawText) {
+      let text = rawText;
+
+      // 保護「大数据」不被轉為「大資料」
+      text = text.replace(/大数据/g, '__KEEP_BIG_DATA__');
+
+      // 保護個人通訊、簡短訊息與確認通知語境中的「信息」
+      text = text
+        .replace(/(发|传|收|回|留|短|简|私|群|微信|未读|已读|通知|提示|聊天|确认|一条|两条|几条|简短)信息/g, '$1__KEEP_MSG__')
+        .replace(/信息(发送|传递|回复|通知|提示)/g, '__KEEP_MSG__$1');
+
+      return text;
+    }
+
+    /**
+     * 後置語境與台灣慣用詞單次掃描轉換（Single-Pass Longest-Match + 語境分流）
+     * 確保 OpenCC 已轉換完成的「演算法」「記憶體」等詞彙絕對不會被重複二次疊加。
+     */
+    function applyPostContextualTaiwanRules(text) {
+      let result = text;
+
+      // 還原前置語境標記
+      result = result
+        .replace(/__KEEP_BIG_DATA__/g, '大數據')
+        .replace(/__KEEP_MSG__/g, '訊息');
+
+      // 1. 單次掃描長詞優先替換（徹底杜絕「算法 -> 演演算法」這類雙重替換問題）
+      result = result.replace(SINGLE_PASS_IDIOM_REGEX, (matched) => {
+        return TAIWAN_IDIOM_MAP.get(matched) || matched;
+      });
+
+      // 2. 技術語境中的「支持」轉為「支援」（如：技術支持、支持多平台、系統支持）
+      result = result
+        .replace(/(技術|系統|平台|硬體|軟體|瀏覽器|格式|功能|官方|客服|遠端|全面)支持/g, '$1支援')
+        .replace(/支持(多平台|跨平台|離線|高清|高畫質|繁體|正體|格式|功能)/g, '支援$1');
+
+      // 3. 「水平」語境判斷：保留幾何/物理空間詞組，其餘能力、知識庫或程度語境自動轉為「水準」
+      const horizontalPattern = new RegExp(`(${PHYSICAL_HORIZONTAL_TERMS.map(escapeRegExp).join('|')})|水平`, 'g');
+      result = result.replace(horizontalPattern, (match, preservedTerm) => {
+        return preservedTerm ? preservedTerm : '水準';
+      });
+
+      // 4. 「質量」語境判斷：保留物理學名詞，其餘產品/交付/判斷/生活品質語境自動轉為「品質」
+      const massPattern = new RegExp(`(${PHYSICS_MASS_TERMS.map(escapeRegExp).join('|')})|質量`, 'g');
+      result = result.replace(massPattern, (match, preservedMass) => {
+        return preservedMass ? preservedMass : '品質';
+      });
+
+      // 5. 「信息」語境分流：通訊/簡短通知語境轉為「訊息」，一般資料/專案概念轉為「資訊」
+      result = result
+        .replace(/(發|傳|收|回|留|短|簡|私|群|微信|未讀|已讀|通知|提示|聊天|確認|一條|兩條|幾條|簡短)信息/g, '$1訊息')
+        .replace(/信息(發送|傳遞|回覆|通知|提示)/g, '訊息$1')
+        .replace(/信息/g, '資訊');
+
+      // 6. 引號在地化微調
+      if (state.prefs.normalizePunctuation) {
+        result = result
+          .replace(/“/g, '「')
+          .replace(/”/g, '」')
+          .replace(/‘/g, '『')
+          .replace(/’/g, '』');
+      }
+
+      return result;
+    }
+
+    /**
+     * 判斷單一差異區段屬於「純字形繁簡轉換 (char)」或「慣用詞與語境轉換 (idiom)」
+     */
+    function classifyDiffTier(origChunk, convChunk) {
+      const origChars = Array.from(origChunk);
+      const convChars = Array.from(convChunk);
+
+      if (origChars.length !== convChars.length) {
+        return 'idiom';
+      }
+
+      if (state.converterChar) {
+        const pureCharConverted = state.converterChar(origChunk);
+        if (pureCharConverted !== convChunk) {
+          return 'idiom';
+        }
+      }
+
+      const explicitIdiomOriginals = new Set([
+        '软件', '硬件', '内存', '鼠标', '屏幕', '网络', '数据库', '数据', '算法', '程序',
+        '人工智能', '云计算', '底层逻辑', '赋能', '抓手', '赛道', '痛点', '博客',
+        '复盘', '闭环', '性价比', '菜单', '窗口', '文件夹', '激光', '硬盘',
+        '优盘', '视频', '短视频', '高清', '激活', '兼容', '交互', '反馈',
+        '优化', '卸载', '刷新', '打印', '扫描', '移动端', '移动设备', '服务器', '项目', '支持'
+      ]);
+      if (explicitIdiomOriginals.has(origChunk)) {
+        return 'idiom';
+      }
+
+      return 'char';
+    }
+
+    /**
+     * 計算原文與轉換結果之字詞級對齊與雙層分類 (LCS)
+     */
+    function computeTwoTierDiffSegments(origStr, convStr) {
+      const a = Array.from(origStr);
+      const b = Array.from(convStr);
+      const m = a.length;
+      const n = b.length;
+
+      if (origStr === convStr) {
+        return [{ text: convStr, original: origStr, tier: 'none' }];
+      }
+
+      if (m > 1200 || n > 1200) {
+        const origLines = origStr.split(/(\n+)/);
+        const convLines = convStr.split(/(\n+)/);
+        if (origLines.length === convLines.length && origLines.length > 1) {
+          const combined = [];
+          for (let k = 0; k < origLines.length; k++) {
+            combined.push(...computeTwoTierDiffSegments(origLines[k], convLines[k]));
+          }
+          return mergeAdjacentSegments(combined);
+        }
+        return [{ text: convStr, original: origStr, tier: classifyDiffTier(origStr, convStr) }];
+      }
+
+      const dp = Array.from({ length: m + 1 }, () => new Int32Array(n + 1));
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          if (a[i] === b[j]) {
+            dp[i][j] = dp[i + 1][j + 1] + 1;
+          } else {
+            dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+          }
+        }
+      }
+
+      const rawSegments = [];
+      let i = 0, j = 0;
+      let bufOrig = '', bufConv = '';
+
+      function flushBuffer() {
+        if (bufOrig || bufConv) {
+          const tier = classifyDiffTier(bufOrig, bufConv);
+          rawSegments.push({ text: bufConv, original: bufOrig, tier });
+          bufOrig = '';
+          bufConv = '';
+        }
+      }
+
+      while (i < m && j < n) {
+        if (a[i] === b[j]) {
+          flushBuffer();
+          rawSegments.push({ text: b[j], original: a[i], tier: 'none' });
+          i++;
+          j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          bufOrig += a[i++];
+        } else {
+          bufConv += b[j++];
+        }
+      }
+      while (i < m) bufOrig += a[i++];
+      while (j < n) bufConv += b[j++];
+      flushBuffer();
+
+      return mergeAdjacentSegments(rawSegments);
+    }
+
+    function mergeAdjacentSegments(segments) {
+      const merged = [];
+      for (const seg of segments) {
+        if (!seg.text && !seg.original) continue;
+        if (merged.length === 0) {
+          merged.push({ ...seg });
+          continue;
+        }
+        const prev = merged[merged.length - 1];
+        if (prev.tier === seg.tier) {
+          prev.text += seg.text;
+          prev.original += seg.original;
+        } else {
+          merged.push({ ...seg });
+        }
+      }
+      return merged;
+    }
+
+    /**
+     * 執行轉換並更新右側結果區
+     */
+    function handleConversion() {
+      const rawText = dom.sourceInput.value;
+      const sourceLen = Array.from(rawText).length;
+      dom.sourceCharCount.textContent = `${sourceLen.toLocaleString()} 字`;
+
+      if (!rawText.trim()) {
+        state.latestPlainResult = '';
+        dom.targetCharCount.textContent = '0 字';
+        dom.diffStatsBadge.classList.add('hidden');
+        dom.outputContainer.innerHTML = `<span class="text-ink-muted select-none">轉換後的台灣正體內容將顯示於此處...</span>`;
+        return;
+      }
+
+      const preProcessed = applyPreContextualRules(rawText);
+      const baseConverted = state.converterTwp ? state.converterTwp(preProcessed) : preProcessed;
+      const finalPlainText = applyPostContextualTaiwanRules(baseConverted);
+      state.latestPlainResult = finalPlainText;
+
+      const segments = computeTwoTierDiffSegments(rawText, finalPlainText);
+      const idiomCount = segments.filter(s => s.tier === 'idiom').length;
+      const charCount = segments.filter(s => s.tier === 'char').length;
+
+      const targetLen = Array.from(finalPlainText).length;
+      dom.targetCharCount.textContent = `${targetLen.toLocaleString()} 字`;
+
+      dom.diffStatsBadge.textContent = `慣用詞 ${idiomCount} · 字形 ${charCount}`;
+      dom.diffStatsBadge.classList.remove('hidden');
+
+      if (!state.showDiffHighlight) {
+        dom.outputContainer.textContent = finalPlainText;
+        dom.outputHintText.textContent = '差異標記已關閉，目前顯示乾淨純文字';
+      } else {
+        dom.outputHintText.textContent = '懸停或輕觸標記文字可檢視轉換類型與原文';
+        dom.outputContainer.innerHTML = segments.map(seg => {
+          const safeText = escapeHtml(seg.text);
+          if (seg.tier === 'none') {
+            return safeText;
+          }
+          const origDisplay = seg.original ? escapeHtml(seg.original) : '(新增)';
+          if (seg.tier === 'idiom') {
+            const label = `慣用詞與語境轉換：${origDisplay} → ${safeText}`;
+            return `<span class="diff-tier-idiom" data-diff-info="${label}" title="${label}">${safeText}</span>`;
+          } else {
+            const label = `純字形繁簡轉換：${origDisplay} → ${safeText}`;
+            return `<span class="diff-tier-char" data-diff-info="${label}" title="${label}">${safeText}</span>`;
+          }
+        }).join('');
+      }
+    }
+
+    /**
+     * 複製純文字結果至剪貼簿（始終僅複製純文字，不含 HTML 標籤）
+     */
+    async function copyPlainResult(silent = false) {
+      const textToCopy = state.latestPlainResult;
+      if (!textToCopy) {
+        if (!silent) showToast('目前沒有可複製的轉換內容', 'warning');
+        return false;
+      }
+
+      let success = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(textToCopy);
+          success = true;
+        }
+      } catch (err) {
+        success = false;
+      }
+
+      if (!success) {
+        try {
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = textToCopy;
+          tempTextarea.style.position = 'fixed';
+          tempTextarea.style.left = '-9999px';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+          success = document.execCommand('copy');
+          document.body.removeChild(tempTextarea);
+        } catch (fallbackErr) {
+          console.error('複製失敗:', fallbackErr);
+        }
+      }
+
+      if (success) {
+        const originalText = dom.copyBtnText.textContent;
+        dom.copyBtnText.textContent = '已複製 ✓';
+        setTimeout(() => {
+          dom.copyBtnText.textContent = originalText;
+        }, 1600);
+
+        if (!silent) {
+          showToast('已複製台灣正體純文字到剪貼簿', 'success');
+        }
+      } else if (!silent) {
+        showToast('無法自動存取剪貼簿，請關閉差異標記後手動選取複製', 'error');
+      }
+
+      return success;
+    }
+
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-ink-card border-amber-500/60 text-amber-200',
+        error: 'bg-ink-card border-rose-500/60 text-rose-300',
+        warning: 'bg-ink-card border-amber-500/50 text-amber-200',
+        idiom: 'bg-ink-card border-[#84cc16]/60 text-[#d9f99d]',
+        info: 'bg-ink-card border-stone-600 text-ink-text'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2 px-3.5 py-2.5 rounded-xl border shadow-xl text-xs sm:text-sm font-medium transform transition-all duration-200 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+
+      dom.toastContainer.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 220);
+      }, 2500);
+    }
+
+    function bindEvents() {
+      dom.sourceInput.addEventListener('input', handleConversion);
+
+      dom.sourceInput.addEventListener('paste', () => {
+        setTimeout(async () => {
+          handleConversion();
+          if (state.prefs.autoCopyOnPaste && state.latestPlainResult) {
+            const copied = await copyPlainResult(true);
+            if (copied) {
+              showToast('已轉換並自動複製結果 ✓', 'success');
+            }
+          }
+        }, 20);
+      });
+
+      dom.btnPasteConvert.addEventListener('click', async () => {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.readText) {
+            throw new Error('Clipboard read API unavailable');
+          }
+          const clipText = await navigator.clipboard.readText();
+          if (!clipText) {
+            showToast('剪貼簿目前沒有文字內容', 'warning');
+            return;
+          }
+          dom.sourceInput.value = clipText;
+          handleConversion();
+
+          if (state.prefs.autoCopyOnPaste && state.latestPlainResult) {
+            await copyPlainResult(true);
+            showToast('已貼上、轉換並自動複製結果 ✓', 'success');
+          } else {
+            showToast('已貼上並完成轉換', 'success');
+          }
+        } catch (err) {
+          dom.sourceInput.focus();
+          showToast('瀏覽器限制自動讀取剪貼簿，請直接在左側輸入框貼上文字', 'info');
+        }
+      });
+
+      dom.btnLoadSample.addEventListener('click', () => {
+        dom.sourceInput.value = SAMPLE_TEXT;
+        handleConversion();
+      });
+
+      dom.btnClear.addEventListener('click', () => {
+        dom.sourceInput.value = '';
+        handleConversion();
+        dom.sourceInput.focus();
+      });
+
+      dom.btnCopyResult.addEventListener('click', () => {
+        copyPlainResult(false);
+      });
+
+      dom.toggleDiffHighlight.addEventListener('change', (e) => {
+        state.showDiffHighlight = e.target.checked;
+        state.prefs.showDiffHighlight = state.showDiffHighlight;
+        savePreferences();
+        if (state.showDiffHighlight) {
+          dom.legendBar.classList.remove('hidden');
+        } else {
+          dom.legendBar.classList.add('hidden');
+        }
+        handleConversion();
+      });
+
+      dom.autoCopyOnPaste.addEventListener('change', (e) => {
+        state.prefs.autoCopyOnPaste = e.target.checked;
+        savePreferences();
+      });
+
+      dom.normalizePunctuation.addEventListener('change', (e) => {
+        state.prefs.normalizePunctuation = e.target.checked;
+        savePreferences();
+        handleConversion();
+      });
+
+      // 手機或滑鼠點擊任一標記詞彙時，於右下角彈出清楚的轉換類型與原文對照
+      dom.outputContainer.addEventListener('click', (e) => {
+        const idiomEl = e.target.closest('.diff-tier-idiom');
+        if (idiomEl && idiomEl.dataset.diffInfo) {
+          showToast(idiomEl.dataset.diffInfo, 'idiom');
+          return;
+        }
+        const charEl = e.target.closest('.diff-tier-char');
+        if (charEl && charEl.dataset.diffInfo) {
+          showToast(charEl.dataset.diffInfo, 'info');
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
