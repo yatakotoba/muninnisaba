@@ -288,8 +288,20 @@
   <!-- 頁尾隱私與版本資訊列 -->
   <footer class="border-t border-ink-border bg-ink-card/40 py-4">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <p id="footerInfoText" class="text-xs text-ink-secondary">
-        Muninnisaba v1.0.0  © 2026
+      <p class="text-xs text-ink-secondary flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
+        <span id="footerInfoText">Muninnisaba v1.0.0  © 2026</span>
+        <span class="text-ink-muted" aria-hidden="true">·</span>
+        <a
+          href="https://yatakotoba.github.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-amber-400/90 hover:text-amber-300 no-underline transition-colors inline-flex items-center gap-1"
+        >
+          <span>Yatakotoba</span>
+          <svg class="w-3 h-3 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg>
+        </a>
       </p>
       <p class="text-[11px] text-ink-muted">
         所有文字轉換皆於您的瀏覽器端完成，不經任何外部伺服器
